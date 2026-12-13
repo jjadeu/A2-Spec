@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blooming Words</title>
+<meta name="claude:search" content="Blooming Words is an interactive piece of visual poetry and generative typography made with p5.js. A person types a sentence, then passes the cursor or a finger over its letters, and each letter slowly roots, grows a stem and opens into its own procedurally drawn flower that stays. It looks like a hand-coloured botanical engraving on aged paper, in ink, bone, dusty pink, faded red and burgundy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital@0;1&display=swap">
+<style>
+  :root { color-scheme: light; --paper: #ece4d3; --ink: #26211d; --soft: #655c51; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--paper); color: var(--ink);
+    font: 17px/1.4 "Old Standard TT", "Times New Roman", serif; }
+  canvas { position: fixed; inset: 0; display: block; touch-action: none; }
+  h1, form { position: fixed; z-index: 1; margin: 0; left: var(--m); }
+  body { --m: max(20px, 5vw); }
+  h1 { top: max(18px, 3vh); font-size: 19px; font-weight: 400; font-style: italic; pointer-events: none; }
+  form { right: var(--m); bottom: max(16px, 3vh); display: flex; align-items: flex-end; gap: clamp(16px, 4vw, 48px); pointer-events: none; }
+  label { flex: 1; min-width: 0; max-width: 640px; pointer-events: auto; }
+  #hint { display: block; font-style: italic; font-size: 16px; color: var(--soft); transition: opacity 2.5s; }
+  #hint.gone { opacity: 0; }
+  textarea { display: block; width: 100%; height: 44px; max-height: 92px; padding: 9px 0 8px; resize: none; overflow: hidden;
+    border: 0; border-bottom: 1px solid var(--soft); border-radius: 0; outline: 0; background: none;
+    color: var(--ink); font: inherit; font-size: 18px; line-height: 1.4; }
+  textarea::placeholder { color: var(--soft); opacity: 1; }
+  textarea:focus { border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+  button { flex: none; margin-left: auto; height: 44px; padding: 0 2px; border: 0; background: none; color: var(--ink);
+    font: inherit; font-style: italic; cursor: pointer; pointer-events: auto;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: #26211d66; }
+  button:hover { text-decoration-color: var(--ink); }
+  button:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<h1>Blooming Words</h1>
+<form id="desk">
+  <label for="words">
+    <span id="hint">Pass slowly over a letter, and it will take root.</span>
+    <textarea id="words" rows="1" maxlength="180" spellcheck="false" autocomplete="off"
+      placeholder="Write what should not be forgotten">They buried our words and the words took root</textarea>
+  </label>
+  <button type="button" id="reset">Begin again</button>
+</form>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.10/p5.min.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
