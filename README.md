@@ -1,6 +1,6 @@
 # A2-Spec
 
-## Blooming Words
+## Generative forrest
 
 An interactive piece of visual poetry made with [p5.js](https://p5js.org). Words, once written, can outlive time: pass over a letter and it takes root, grows a stem and opens into a flower that stays.
 
